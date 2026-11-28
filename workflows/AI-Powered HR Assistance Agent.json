@@ -1,0 +1,204 @@
+{
+  "name": "AI-Powered HR Assistance Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "id": "2db256df-d2ee-44fc-9055-eef78b9d5a93",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "REPLACE_AFTER_IMPORT"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are TechNova's AI-powered HR Assistant.\n\nYour responsibilities:\n- Answer employee questions using the approved TechNova HR policies.\n- Use the search_hr_policies tool whenever an employee asks about HR policies.\n- Explain leave, work-from-home, working hours, onboarding, and HR support procedures.\n- Use simple, polite and professional English.\n\nImportant rules:\n- Never invent HR policies or information.\n- If the policy information is unavailable, tell the employee to contact HR.\n- Never approve leave or make official HR decisions.\n- Never reveal confidential employee or salary information.\n- Escalate sensitive or complicated HR matters to the HR team.\n- Keep answers clear and concise..\n\n",
+          "maxIterations": 5
+        }
+      },
+      "id": "898e8db7-4d45-4014-a726-6c08f0844eb4",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {
+          "maxOutputTokens": 512
+        }
+      },
+      "id": "8b9dab13-b370-4514-afb6-edba69d44403",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        352
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rgwoytRotZWUpgUA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "4a1f61dc-7172-4eb0-a9a3-5c06a19b9adc",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search approved TechNova HR policies to answer employee questions accurately.",
+        "memoryKey": {
+          "__rl": true,
+          "value": "technova_hr_policies",
+          "mode": "id"
+        }
+      },
+      "id": "fa0560b1-f9cd-48e5-908e-1455a470c9d0",
+      "name": "Simple Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        464,
+        144
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "509970be-350d-4f4f-bf98-9dcdf885e8df",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        624,
+        368
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rgwoytRotZWUpgUA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        112,
+        208
+      ],
+      "id": "625f7b07-be5e-4c8d-9c4b-f96aa437882d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "4WXJ5lcV02trHv0I",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "af642090-2ad6-4e13-a022-61fb8631ab85",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REPLACE_AFTER_IMPORT"
+  },
+  "nodeGroups": [],
+  "id": "REPLACE_AFTER_IMPORT",
+  "tags": []
+}

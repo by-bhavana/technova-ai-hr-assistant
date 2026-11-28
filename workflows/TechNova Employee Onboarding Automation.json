@@ -1,0 +1,273 @@
+{
+  "name": "TechNova Employee Onboarding Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "TechNova Employee Onboarding Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Employee Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Employee Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Joining Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Department",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Engineering"
+                  },
+                  {
+                    "option": "Human Resources"
+                  },
+                  {
+                    "option": "Finance"
+                  },
+                  {
+                    "option": "Marketing"
+                  },
+                  {
+                    "option": "Sales"
+                  },
+                  {
+                    "option": "Operations"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job Title",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Manager Name",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6c4f5423-1d35-4b76-860e-9126a62641cf",
+      "name": "On form submission",
+      "webhookId": "REPLACE_AFTER_IMPORT"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_FILE_ID",
+          "mode": "list",
+          "cachedResultName": "TechNova Employee Onboarding Records",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_FILE_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_FILE_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Employee Name": "={{ $json['Employee Name'] }}",
+            "Employee Email": "={{ $json['Employee Email'] }}",
+            "Joining Date": "={{ $json['Joining Date'] }}",
+            "Department": "={{ $json.Department }}",
+            "Job Title": "={{ $json['Job Title'] }}",
+            "Manager Name": "={{ $json['Manager Name'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Employee Name",
+              "displayName": "Employee Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Employee Email",
+              "displayName": "Employee Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Joining Date",
+              "displayName": "Joining Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Manager Name",
+              "displayName": "Manager Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5fefcb06-401f-4442-a0f0-1af890802e6b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OIB0CLV9CyB8F7kA",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['Employee Email'] }}",
+        "subject": "Welcome to TechNova Solutions!",
+        "emailType": "text",
+        "message": "=Hello {{ $('On form submission').item.json['Employee Name'] }},\n\nWelcome to TechNova Solutions!\n\nWe are excited to have you join our team.\n\nYour onboarding details:\n- Joining Date: {{ $('On form submission').item.json['Joining Date'] }}\n- Department: {{ $('On form submission').item.json.Department }}\n- Job Title: {{ $('On form submission').item.json['Job Title'] }}\n- Manager: {{ $('On form submission').item.json['Manager Name'] }}\n\nOur HR team will guide you through the onboarding process.\n\nWe wish you a successful journey with us!\n\nBest regards,\nTechNova HR Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        -96
+      ],
+      "id": "1161940c-d58b-4bd6-b78b-1e8a5bffea8c",
+      "name": "Send a message",
+      "webhookId": "REPLACE_AFTER_IMPORT",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6cWZhCqYH8CF8bk8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_HR_EMAIL@example.com",
+        "subject": "New Employee Onboarding Notification",
+        "emailType": "text",
+        "message": "=Hello HR Team, \nA new employee has been registered successfully.\nEmployee Details: \n- Name: {{ $('On form submission').item.json['Employee Name'] }}\n- Email: {{ $('On form submission').item.json['Employee Email'] }}\n- Joining Date: {{ $('On form submission').item.json['Joining Date'] }}\n- Department:  {{ $('On form submission').item.json.Department }}\n- Job Title: {{ $('On form submission').item.json['Job Title'] }}\n- Manager:  {{ $('On form submission').item.json['Manager Name'] }} \n\nPlease review the onboarding details and prepare the necessary arrangements.  Regards, TechNova HR Automation System",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        128
+      ],
+      "id": "3b9314b1-cf42-4fcc-b52c-acbcab405555",
+      "name": "Send a message1",
+      "webhookId": "REPLACE_AFTER_IMPORT",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6cWZhCqYH8CF8bk8",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3d8cd005-2997-4788-8eed-09bdecaf8764",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REPLACE_AFTER_IMPORT"
+  },
+  "nodeGroups": [],
+  "id": "REPLACE_AFTER_IMPORT",
+  "tags": []
+}

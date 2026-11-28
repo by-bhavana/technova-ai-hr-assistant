@@ -1,0 +1,327 @@
+{
+  "name": "TechNova HR Support Ticket System",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "TechNova HR Support Request",
+        "formDescription": "Submit this form to create an HR support ticket.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Employee Name"
+            },
+            {
+              "fieldLabel": "Employee Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Request Category",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Leave"
+                  },
+                  {
+                    "option": "Salary / Payroll"
+                  },
+                  {
+                    "option": "Attendance"
+                  },
+                  {
+                    "option": "Onboarding"
+                  },
+                  {
+                    "option": "ID Card"
+                  },
+                  {
+                    "option": " Other HR Concern"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Request Details",
+              "fieldType": "textarea",
+              "placeholder": "Please explain your HR issue or request."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e52fa15b-bfcd-4e79-9db1-7057c73f9cd7",
+      "name": "On form submission",
+      "webhookId": "REPLACE_AFTER_IMPORT"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_FILE_ID",
+          "mode": "list",
+          "cachedResultName": "TechNova HR Support Tickets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_FILE_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_FILE_ID/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Employee Name": "={{ $json['Employee Name'] }}",
+            "Submitted At": "={{ $json.submittedAt }}",
+            "Ticket ID": "={{ $json['Ticket ID'] }}",
+            "Employee Email": "={{ $json['Employee Email'] }}",
+            "Request Category": "={{ $json['Request Category'] }}",
+            "Request Details": "={{ $json['Request Details'] }}",
+            "Status": "={{ $json.Status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Ticket ID",
+              "displayName": "Ticket ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee Name",
+              "displayName": "Employee Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee Email",
+              "displayName": "Employee Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Request Category",
+              "displayName": "Request Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Request Details",
+              "displayName": "Request Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        0
+      ],
+      "id": "179b3e91-38a5-422f-9b71-fde7d6ff2904",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OIB0CLV9CyB8F7kA",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "39fe30d6-8ed4-4c64-8957-f58c8f1f5cb1",
+              "name": "Ticket ID",
+              "value": "={{ 'HR-' + $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "3a449671-cb89-4a00-9c41-a4aec2f8d22b",
+              "name": "Submitted At",
+              "value": "=={{$now.toISO()}}",
+              "type": "string"
+            },
+            {
+              "id": "eaf6144c-32f8-45cd-be32-cb926e24c66c",
+              "name": "Status",
+              "value": "Open",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        192,
+        16
+      ],
+      "id": "686612de-2baf-49a3-b4ec-493711bf4c3a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_HR_EMAIL@example.com",
+        "subject": "New HR Support Ticket",
+        "emailType": "text",
+        "message": "=Hello HR Team,  A new HR support ticket has been submitted. \nTicket ID: {{ $json['Ticket ID'] }} \nEmployee Name: {{ $json['Employee Name'] }} \nEmployee Email: {{ $json['Employee Email'] }} \nCategory: {{ $json['Request Category'] }} \nRequest Details: {{ $json['Request Details'] }} \nStatus: {{ $json.Status }}\nPlease review the request and contact the employee.  Regards, TechNova HR Support System",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        -128
+      ],
+      "id": "ccc5928d-1032-43fa-b7b2-b54ed09485d0",
+      "name": "Send a message",
+      "webhookId": "REPLACE_AFTER_IMPORT",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6cWZhCqYH8CF8bk8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['Employee Email'] }}",
+        "subject": "Your HR Support Ticket Has Been Received",
+        "emailType": "text",
+        "message": "=Hello,  Your HR support request has been received successfully. \nTicket ID: {{ $('Append row in sheet').item.json['Ticket ID'] }} \nCategory: {{ $('Append row in sheet').item.json['Request Category'] }}\nStatus: Open  \nOur HR team will review your request and contact you.  Thank you, TechNova HR Support",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        128
+      ],
+      "id": "86e2a7ba-44b3-44df-9afa-5b4b9a955c5e",
+      "name": "Send a message1",
+      "webhookId": "REPLACE_AFTER_IMPORT",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6cWZhCqYH8CF8bk8",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5d8f4d0d-97e9-4855-80ec-e312b25e1dca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REPLACE_AFTER_IMPORT"
+  },
+  "nodeGroups": [],
+  "id": "REPLACE_AFTER_IMPORT",
+  "tags": []
+}

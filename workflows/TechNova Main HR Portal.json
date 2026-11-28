@@ -1,0 +1,178 @@
+{
+  "name": "TechNova Main HR Portal",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "TechNova Employee HR Portal",
+        "formDescription": "Welcome to the TechNova HR Portal!\n\nSelect the HR service you need. You can submit an HR support request, start employee onboarding, check or update a ticket, or ask an HR policy question.\n\nOur HR automation system will guide your request to the appropriate process.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What do you need help with?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "HR Support Request"
+                  },
+                  {
+                    "option": "Employee Onboarding"
+                  },
+                  {
+                    "option": "Check or Update Ticket"
+                  },
+                  {
+                    "option": "HR Policy Question"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "515b3cbc-0190-4bc1-8937-64ddb4f971ea",
+      "name": "On form submission",
+      "webhookId": "REPLACE_AFTER_IMPORT"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['What do you need help with?'] }}",
+                    "rightValue": "HR Support Request",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5611859d-85e9-4483-bc7c-ffa88eeda8bd"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "aa5f0aa7-7018-4d0a-9501-e139e0fadbed",
+                    "leftValue": "={{ $json['What do you need help with?'] }}",
+                    "rightValue": "Employee Onboarding",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "820e42ec-6347-4965-8c58-d63e442bf0c9",
+                    "leftValue": "={{ $json['What do you need help with?'] }}",
+                    "rightValue": "Check or Update Ticket",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a092661d-57b4-4850-b209-51575eb8ee02",
+                    "leftValue": "={{ $json['What do you need help with?'] }}",
+                    "rightValue": "HR Policy Question",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        192,
+        -64
+      ],
+      "id": "f0c9ee69-30ea-43c2-aaf5-207f96bb0a4a",
+      "name": "Switch"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "16df768d-2dc5-4143-b4c6-f83783cacd6b",
+  "meta": {
+    "instanceId": "REPLACE_AFTER_IMPORT"
+  },
+  "nodeGroups": [],
+  "id": "REPLACE_AFTER_IMPORT",
+  "tags": []
+}
