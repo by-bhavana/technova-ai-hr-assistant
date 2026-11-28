@@ -39,3 +39,32 @@ This project was created as a college project to explore how AI can make HR supp
 
 B.Tech Student | Computer Science and Machine Learning
 
+## Project Workflows
+
+This project includes six n8n workflows that work together to support HR tasks:
+
+1. **AI-Powered HR Assistance Agent** — answers employee questions using HR policy information.
+2. **HR Policy Knowledge Base – Ingestion** — loads HR policy documents into the knowledge base.
+3. **Employee Onboarding Automation** — supports the employee onboarding process.
+4. **HR Support Ticket System** — helps employees submit HR support requests.
+5. **HR Ticket Status Tracker** — helps track submitted support tickets.
+6. **Main HR Portal** — provides an entry point to the HR services.
+
+## Technologies Used
+
+- n8n
+- AI Agent and language models
+- Retrieval-Augmented Generation (RAG)
+- Vector Store
+- Google Drive and Google Sheets
+- Web forms and workflow automation
+
+## Workflow Files
+
+The exported workflow JSON files are available in the [`workflows`](./workflows) folder.
+
+> Note: The shared workflow files have been sanitized for public sharing. Credentials and placeholder resource IDs must be configured before importing and running them.
+
+## Project Purpose
+
+This project was developed as a college AI project to explore how AI and workflow automation can improve employee HR support, policy assistance, onboarding, and ticket management.
