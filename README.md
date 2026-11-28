@@ -38,6 +38,13 @@ This project was created as a college project to explore how AI can make HR supp
 ## Created By
 
 B.Tech Student | Computer Science and Machine Learning
+## Workflow Previews
+
+### AI-Powered HR Assistance Agent
+![AI HR Assistant Workflow](./hr-assistant-workflow.png)
+
+### Main HR Portal
+![Main HR Portal Workflow](./hr_main_portal.png)
 
 ## Project Workflows
 
