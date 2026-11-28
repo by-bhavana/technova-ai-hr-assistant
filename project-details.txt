@@ -1,0 +1,19 @@
+
+Project Name: TechNova AI HR Assistant
+
+Project Description:
+An AI-powered HR assistant that helps employees get answers to HR questions using approved HR policies.
+
+Main Features:
+1. HR policy question answering
+2. Employee onboarding support
+3. HR request assistance
+4. Internal support ticket creation
+
+Tools Used:
+- n8n
+- OpenAI
+- Google Drive
+
+Project Status:
+Under Development
